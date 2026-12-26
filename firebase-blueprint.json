@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "PortfolioDocument": {
+      "title": "PortfolioDocument",
+      "description": "Dokumen publik tunggal portofolio pribadi yang hanya dapat diubah oleh pemilik terverifikasi melalui Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "description": "Versi skema data portofolio"
+        },
+        "profile": {
+          "type": "object",
+          "description": "Data identitas, bio, foto, fokus riset, mata kuliah, dan tautan kontak publik"
+        },
+        "cvLinks": {
+          "type": "array",
+          "description": "Daftar tautan versi CV di Google Drive (maks 20 item)"
+        },
+        "highlightStats": {
+          "type": "array",
+          "description": "Tiga kartu statistik sorotan (maks 10 item)"
+        },
+        "experiences": {
+          "type": "array",
+          "description": "Daftar pengalaman, prestasi, beasiswa, relawan, dan sertifikat (maks 100 item)"
+        },
+        "mathGames": {
+          "type": "array",
+          "description": "Daftar karya Math Game Lab (maks 50 item)"
+        },
+        "quizQuestions": {
+          "type": "array",
+          "description": "Bank soal kuis matematika interaktif (maks 100 item)"
+        },
+        "suggestedPrompts": {
+          "type": "array",
+          "description": "Daftar topik cepat AI Assistant (maks 20 item)"
+        },
+        "customAiNote": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Catatan tambahan pemilik untuk konteks jawaban AI Assistant"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Email Google pemilik portofolio (immutable)"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID Firebase pemilik yang terakhir menyimpan perubahan"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp saat dokumen pertama dibuat"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp saat dokumen terakhir diperbarui"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "profile",
+        "cvLinks",
+        "highlightStats",
+        "experiences",
+        "mathGames",
+        "quizQuestions",
+        "suggestedPrompts",
+        "customAiNote",
+        "ownerEmail",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/portfolios/{portfolioId}": {
+      "schema": { "$ref": "#/entities/PortfolioDocument" },
+      "description": "Dokumen portofolio publik tunggal (ID tetap: main). Pembacaan dokumen spesifik (get) bersifat publik, daftar (list) ditutup, dan seluruh operasi tulis dibatasi hanya untuk email pemilik terverifikasi."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Nur Wahyuni — Portofolio Pendidikan Matematika",
+  "description": "Portofolio pribadi multifungsi mahasiswa S1 Pendidikan Matematika dengan arsip pengalaman, sertifikat, Math Game Lab, kuis interaktif, dan asisten AI profil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
