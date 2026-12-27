@@ -1,0 +1,46 @@
+{
+  "headers": [
+    {
+      "source": "/assets/aistudio/GDGoC_Machine_Learning_e0939363",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"GDGoC_Machine_Learning.pdf\"" }
+      ]
+    },
+    {
+      "source": "/assets/aistudio/CHILDREN_S_RIGHTS_-_UNICEF_a0beedc6",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"CHILDREN_S_RIGHTS_UNICEF.pdf\"" }
+      ]
+    },
+    {
+      "source": "/assets/aistudio/MHPSS_UNICEF__f08d7336",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"MHPSS_UNICEF.pdf\"" }
+      ]
+    },
+    {
+      "source": "/assets/aistudio/TEACHING_ENGLISH_cb7472b1",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"TeachingEnglish_BritishCouncil.pdf\"" }
+      ]
+    },
+    {
+      "source": "/assets/aistudio/TOEFL_Participant_3cd06cb7",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"TOEFL_Participant_UNM.pdf\"" }
+      ]
+    },
+    {
+      "source": "/assets/aistudio/Transkrip_Nilai_-_NUR_WAHYUNI_dbb174d6",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Transkrip_Nilai_Nur_Wahyuni.pdf\"" }
+      ]
+    }
+  ]
+}
