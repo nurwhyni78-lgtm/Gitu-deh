@@ -120,6 +120,38 @@ app.post('/api/chat', async (req, res) => {
 });
 
 async function startServer() {
+  const { default: fs } = await import('fs');
+  const assetsDir = path.resolve(__dirname, 'public', 'assets', 'aistudio');
+
+  // Pastikan file PDF tanpa ekstensi di /assets/aistudio/ dibuka inline sebagai PDF
+  app.use('/assets/aistudio', (req, res, next) => {
+    const fileName = path.basename(decodeURIComponent(req.path));
+    if (!fileName || fileName === '.' || fileName === '..') {
+      next();
+      return;
+    }
+    const candidate = path.resolve(assetsDir, fileName);
+    if (!candidate.startsWith(assetsDir + path.sep) || !fs.existsSync(candidate)) {
+      next();
+      return;
+    }
+    try {
+      const fd = fs.openSync(candidate, 'r');
+      const header = Buffer.alloc(5);
+      fs.readSync(fd, header, 0, 5, 0);
+      fs.closeSync(fd);
+      if (header.toString('ascii') === '%PDF-') {
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `inline; filename="${fileName.replace(/\.pdf$/i, '')}.pdf"`);
+        res.sendFile(candidate);
+        return;
+      }
+    } catch {
+      // Lanjutkan ke static handler default
+    }
+    next();
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));

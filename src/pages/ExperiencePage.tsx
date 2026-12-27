@@ -28,6 +28,7 @@ const FILTER_CATEGORIES: ExperienceCategory[] = [
   'Beasiswa',
   'Magang & Bootcamp',
   'Relawan & Organisasi',
+  'Publikasi & Artikel',
   'Sertifikat',
 ];
 
@@ -36,6 +37,7 @@ const ITEM_CATEGORIES: Exclude<ExperienceCategory, 'Semua'>[] = [
   'Beasiswa',
   'Magang & Bootcamp',
   'Relawan & Organisasi',
+  'Publikasi & Artikel',
   'Sertifikat',
 ];
 
@@ -49,6 +51,8 @@ function getCategoryBadgeClass(category: ExperienceItem['category']) {
       return 'bg-[#8FB339] text-[#111805]';
     case 'Relawan & Organisasi':
       return 'bg-slate-200 text-slate-800 dark:bg-white/15 dark:text-slate-100';
+    case 'Publikasi & Artikel':
+      return 'bg-[#FDE68A] text-[#78350F]';
     case 'Sertifikat':
       return 'bg-[#BAE6FD] text-[#0C4A6E]';
   }
@@ -147,7 +151,13 @@ function ExperienceCard({
             className="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#8FB339] px-3.5 py-2 text-xs font-bold text-[#111805] transition-colors hover:bg-[#A3C947]"
           >
             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            <span>Serti GDrive</span>
+            <span>
+              {item.category === 'Publikasi & Artikel'
+                ? 'Baca Terbitan'
+                : item.certificateUrl.startsWith('/assets/')
+                  ? 'Lihat Sertifikat'
+                  : 'Serti GDrive'}
+            </span>
           </a>
 
           <button
@@ -156,7 +166,7 @@ function ExperienceCard({
             className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200/90 bg-white/85 px-3.5 py-2 text-xs font-bold text-slate-800 transition-colors hover:bg-white dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:bg-white/[0.12]"
           >
             <ImageIcon className="h-3.5 w-3.5 shrink-0" />
-            <span>Foto Dok / Produk</span>
+            <span>{item.documentationImage.startsWith('/assets/aistudio/') ? 'Pratinjau / Detail' : 'Foto Dok / Produk'}</span>
           </button>
         </div>
       </div>
@@ -240,7 +250,7 @@ export function ExperiencePage({ score, streak }: ExperiencePageProps) {
       <PageHeroBanner
         pageNumber="02"
         title="JEJAK & SERTIFIKAT"
-        subtitle="PRESTASI · BEASISWA · MAGANG · RELAWAN · SERTIFIKAT"
+        subtitle="PRESTASI · BEASISWA · MAGANG · RELAWAN · PUBLIKASI · SERTIFIKAT"
         stickerLabel="GDRIVE & KARYA"
         score={score}
         streak={streak}
@@ -359,6 +369,17 @@ export function ExperiencePage({ score, streak }: ExperiencePageProps) {
             </div>
           </section>
         </div>
+      ) : filteredItems.length === 0 ? (
+        <section className="glass-card rounded-3xl p-8 text-center">
+          <p className="text-base font-bold text-slate-900 dark:text-white">
+            Belum ada data pada kategori {selectedCategory}
+          </p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            {editMode
+              ? 'Klik tombol "Tambah Item" di atas untuk menambahkan jurnal, artikel, atau terbitan baru.'
+              : 'Pemilik portofolio dapat menambahkan entri baru melalui Mode Edit.'}
+          </p>
+        </section>
       ) : (
         <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {filteredItems.map((item) => (
@@ -428,7 +449,13 @@ export function ExperiencePage({ score, streak }: ExperiencePageProps) {
                 className="inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-full bg-[#BEF264] px-5 py-2 text-xs font-bold text-[#1A2E05] hover:bg-[#a9e845]"
               >
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                <span>Buka Sertifikat (GDrive)</span>
+                <span>
+                  {activeDocItem.category === 'Publikasi & Artikel'
+                    ? 'Buka Jurnal / Artikel'
+                    : activeDocItem.certificateUrl.startsWith('/assets/')
+                      ? 'Buka Sertifikat (PDF)'
+                      : 'Buka Sertifikat (GDrive)'}
+                </span>
               </a>
 
               {activeDocItem.productUrl && (
@@ -510,7 +537,11 @@ export function ExperiencePage({ score, streak }: ExperiencePageProps) {
                 <input className={inputClass} placeholder="Contoh: Nasional #1" value={editorItem.impactTag} onChange={(e) => setEditorItem((p) => (p ? { ...p, impactTag: e.target.value } : p))} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">Link Sertifikat (Google Drive)</label>
+                <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                  {editorItem.category === 'Publikasi & Artikel'
+                    ? 'Link Jurnal / Artikel / DOI'
+                    : 'Link Sertifikat (Google Drive / PDF)'}
+                </label>
                 <input className={`${inputClass} font-mono text-xs`} value={editorItem.certificateUrl} onChange={(e) => setEditorItem((p) => (p ? { ...p, certificateUrl: e.target.value } : p))} />
               </div>
             </div>

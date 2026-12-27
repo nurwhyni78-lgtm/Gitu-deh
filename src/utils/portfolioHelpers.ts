@@ -112,7 +112,10 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
     q.includes('akademik') ||
     q.includes('kampus') ||
     q.includes('kuliah') ||
-    q.includes('sks')
+    q.includes('sks') ||
+    q.includes('transkrip') ||
+    q.includes('khs') ||
+    q.includes('semester')
   ) {
     const statLine = highlightStats[0]
       ? `${highlightStats[0].label}: ${highlightStats[0].value} (${highlightStats[0].detail}).`
@@ -120,7 +123,7 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
     const coursesList = profile.featuredCourses
       .map((c) => `• ${c.name} — Nilai ${c.grade} (${c.sks} SKS)`)
       .join('\n');
-    return `${profile.name} adalah mahasiswa ${profile.program} di ${profile.university} (${profile.cohort}).\n\n${statLine}\n\nMata kuliah unggulan:\n${coursesList || 'Belum ada mata kuliah yang ditambahkan.'}\n\nFokus riset: ${profile.researchFocus.join(', ') || '-'}.`;
+    return `${profile.name} adalah mahasiswa ${profile.program} di ${profile.university} (${profile.cohort}).\n\n${statLine}\n\nDaftar mata kuliah:\n${coursesList || 'Belum ada mata kuliah yang ditambahkan.'}\n\nFokus & minat: ${profile.researchFocus.join(', ') || '-'}.`;
   }
 
   if (
@@ -132,7 +135,10 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
     q.includes('himpunan') ||
     q.includes('komunitas') ||
     q.includes('mengajar') ||
-    q.includes('pengabdian')
+    q.includes('pengabdian') ||
+    q.includes('gdgoc') ||
+    q.includes('google') ||
+    q.includes('machine learning')
   ) {
     const orgs = experiences.filter(
       (e) => e.category === 'Relawan & Organisasi' || e.category === 'Magang & Bootcamp'
@@ -140,8 +146,7 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
     const lines = orgs
       .map((e) => `• ${e.title} (${e.year}) — ${e.role} di ${e.organization}. ${e.description}`)
       .join('\n');
-    const impactStat = highlightStats[2] ? `\n\nDampak tercatat: ${highlightStats[2].value} (${highlightStats[2].detail}).` : '';
-    return `Berikut rekam jejak kepemimpinan, pengajaran, dan kerelawanan ${profile.shortName}:\n\n${lines || 'Belum ada data relawan/organisasi.'}${impactStat}`;
+    return `Berikut keterlibatan komunitas dan workshop ${profile.shortName}:\n\n${lines || 'Belum ada data organisasi/workshop yang ditambahkan.'}`;
   }
 
   if (
@@ -157,10 +162,13 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
     q.includes('pinisi') ||
     q.includes('lab')
   ) {
+    if (mathGames.length === 0) {
+      return `Saat ini belum ada karya Math Game Lab yang dipublikasikan oleh ${profile.shortName}. Kamu tetap dapat mencoba Kuis Matematika Interaktif di halaman Math Lab.`;
+    }
     const games = mathGames
       .map((g) => `• ${g.title} (${g.topic} · ${g.level}) — ${g.summary} [Platform: ${g.platform}]`)
       .join('\n');
-    return `Di Math Game Lab, ${profile.shortName} telah mengembangkan beberapa media pembelajaran matematika interaktif:\n\n${games || 'Belum ada karya di katalog.'}`;
+    return `Di Math Game Lab, ${profile.shortName} telah mengembangkan beberapa media pembelajaran matematika interaktif:\n\n${games}`;
   }
 
   if (
@@ -178,15 +186,43 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
     const lines = awards
       .map((e) => `• [${e.category}] ${e.title} (${e.year}) — ${e.impactTag}. ${e.description}`)
       .join('\n');
-    return `Pencapaian beasiswa dan prestasi utama ${profile.shortName}:\n\n${lines || 'Belum ada data prestasi/beasiswa.'}`;
+    return `Pencapaian beasiswa dan prestasi ${profile.shortName}:\n\n${lines || 'Belum ada data prestasi/beasiswa yang dicantumkan saat ini.'}`;
+  }
+
+  if (
+    q.includes('publikasi') ||
+    q.includes('jurnal') ||
+    q.includes('artikel') ||
+    q.includes('terbitan') ||
+    q.includes('paper') ||
+    q.includes('tulisan') ||
+    q.includes('prosiding') ||
+    q.includes('esai') ||
+    q.includes('opini')
+  ) {
+    const pubs = experiences.filter((e) => e.category === 'Publikasi & Artikel');
+    const lines = pubs
+      .map((e) => `• ${e.title} (${e.year}) — ${e.organization} · ${e.impactTag}. ${e.description}`)
+      .join('\n');
+    return `Daftar publikasi, jurnal, dan artikel ${profile.shortName}:\n\n${lines || 'Belum ada publikasi atau artikel yang ditambahkan saat ini.'}`;
   }
 
   if (
     q.includes('sertifikat') ||
+    q.includes('serti') ||
+    q.includes('pelatihan') ||
+    q.includes('workshop') ||
+    q.includes('seminar') ||
     q.includes('toefl') ||
     q.includes('lisensi') ||
     q.includes('bootcamp') ||
     q.includes('magang') ||
+    q.includes('unicef') ||
+    q.includes('british') ||
+    q.includes('mooc') ||
+    q.includes('stem') ||
+    q.includes('ekonomi') ||
+    q.includes('mhpss') ||
     q.includes('skill') ||
     q.includes('kemampuan')
   ) {
@@ -194,9 +230,9 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
       (e) => e.category === 'Sertifikat' || e.category === 'Magang & Bootcamp'
     );
     const lines = items
-      .map((e) => `• [${e.category}] ${e.title} (${e.year}) — ${e.impactTag}`)
+      .map((e) => `• [${e.category}] ${e.title} (${e.year}) — ${e.organization} · ${e.impactTag}`)
       .join('\n');
-    return `Pengalaman magang, bootcamp, serta sertifikasi ${profile.shortName}:\n\n${lines || 'Belum ada data magang/sertifikat.'}`;
+    return `Daftar sertifikat pelatihan, seminar, dan workshop ${profile.shortName} (${items.length} dokumen):\n\n${lines || 'Belum ada data sertifikat.'}`;
   }
 
   if (
@@ -214,7 +250,7 @@ export function generateLocalProfileReplyFromData(query: string, data: Portfolio
   ) {
     const cvList = cvLinks.map((cv) => `• ${cv.title} (${cv.updatedAt})`).join('\n');
     const contactList = profile.contacts.map((c) => `• ${c.label}: ${c.handle}`).join('\n');
-    return `Versi CV yang tersedia di halaman Profil:\n${cvList || '-'}\n\nKontak resmi:\n${contactList || '-'}`;
+    return `Dokumen yang tersedia di halaman Profil:\n${cvList || '-'}\n\nKontak resmi:\n${contactList || '-'}`;
   }
 
   if (

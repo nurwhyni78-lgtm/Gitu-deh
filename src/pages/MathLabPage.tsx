@@ -311,6 +311,16 @@ export function MathLabPage({ score, streak, onScoreChange }: MathLabPageProps) 
       </section>
 
       {/* Katalog Karya Game Matematika */}
+      {allGames.length === 0 ? (
+        <section className="glass-card rounded-3xl p-8 text-center">
+          <p className="text-base font-bold text-slate-900 dark:text-white">
+            Belum ada karya game yang ditambahkan
+          </p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Pemilik portofolio dapat menambahkan karya atau applet matematika melalui Mode Edit. Sementara itu, kamu tetap bisa mencoba kuis interaktif di bawah.
+          </p>
+        </section>
+      ) : (
       <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {allGames.map((game) => (
           <article
@@ -399,6 +409,7 @@ export function MathLabPage({ score, streak, onScoreChange }: MathLabPageProps) 
           </article>
         ))}
       </section>
+      )}
 
       {/* Kuis Matematika Interaktif Langsung */}
       <section className="glass-card rounded-3xl p-6 sm:p-8">

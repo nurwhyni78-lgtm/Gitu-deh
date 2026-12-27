@@ -4,6 +4,7 @@ import {
   Database,
   Lock,
   LogOut,
+  Menu,
   Moon,
   Pencil,
   Sun,
@@ -64,6 +65,8 @@ function PortfolioShell() {
     signOutOwner,
     syncStatus,
     syncError,
+    needsCloudSync,
+    syncCurrentToCloud,
     editMode,
     toggleEditMode,
   } = usePortfolio();
@@ -71,6 +74,7 @@ function PortfolioShell() {
   const [quizStats, setQuizStats] = useState<QuizStats>(loadInitialStats);
   const [theme, setTheme] = useState<ThemeMode>(loadInitialTheme);
   const [dataModalOpen, setDataModalOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -111,7 +115,7 @@ function PortfolioShell() {
     <div className="math-grid-bg relative min-h-screen overflow-x-clip text-[#0F172A] dark:text-[#F1F5F9]">
       <MathBackdrop />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-28 pt-5 sm:px-6 sm:pt-7 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-5 sm:px-6 sm:pt-7 lg:px-8">
         {/* Bilah Atas Ringkas: Nama, Kontrol Pemilik (khusus owner), dan Toggle Light/Dark */}
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <button
@@ -202,6 +206,18 @@ function PortfolioShell() {
                 </>
               )}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setNavOpen(true)}
+              aria-expanded={navOpen}
+              aria-controls="side-nav-drawer"
+              aria-label="Buka menu navigasi"
+              title="Menu Navigasi"
+              className="inline-flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full border border-slate-200/90 bg-white/80 text-slate-800 backdrop-blur-md transition-colors hover:border-[#84CC16] hover:bg-white dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:border-[#BEF264]/60 dark:hover:bg-white/[0.12]"
+            >
+              <Menu className="h-4 w-4 shrink-0" />
+            </button>
           </div>
         </header>
 
@@ -216,6 +232,23 @@ function PortfolioShell() {
               className="cursor-pointer rounded-full p-1 hover:bg-amber-200/60 dark:hover:bg-white/10"
             >
               <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
+        {/* Banner Sinkronisasi Pembaruan Data ke Firestore (Khusus Pemilik) */}
+        {isOwner && needsCloudSync && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-300/80 bg-sky-50/90 px-4 py-2.5 text-xs font-semibold text-sky-950 backdrop-blur-md dark:border-sky-400/40 dark:bg-sky-500/15 dark:text-sky-100">
+            <span>
+              Data transkrip &amp; 8 sertifikat terbaru sudah tampil (foto profil &amp; kontak kamu tetap dipertahankan). Klik simpan agar tersinkron ke database cloud.
+            </span>
+            <button
+              type="button"
+              onClick={() => void syncCurrentToCloud()}
+              disabled={syncStatus === 'saving'}
+              className="cursor-pointer whitespace-nowrap rounded-full bg-[#BEF264] px-3.5 py-1.5 text-[11px] font-bold text-[#1A2E05] hover:bg-[#a9e845] disabled:opacity-60"
+            >
+              {syncStatus === 'saving' ? 'Menyimpan...' : 'Simpan ke Cloud'}
             </button>
           </div>
         )}
@@ -273,7 +306,12 @@ function PortfolioShell() {
         </footer>
       </div>
 
-      <FloatingDock activePage={activePage} onChangePage={handleChangePage} />
+      <FloatingDock
+        activePage={activePage}
+        onChangePage={handleChangePage}
+        isOpen={navOpen}
+        onClose={() => setNavOpen(false)}
+      />
       {isOwner && (
         <DataManagerModal isOpen={dataModalOpen} onClose={() => setDataModalOpen(false)} />
       )}

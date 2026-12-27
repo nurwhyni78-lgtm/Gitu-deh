@@ -213,7 +213,25 @@ export function DocumentationMedia({
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (!failed) {
+  const isLocalImage = /\.(jpe?g|png|webp|gif|svg)(\?.*)?$/i.test(src);
+  const isPdf =
+    Boolean(src) &&
+    (/\.pdf(\?.*)?$/i.test(src) ||
+      (src.startsWith('/assets/aistudio/') && !isLocalImage));
+
+  if (isPdf) {
+    return (
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-white/12 dark:bg-[#141720]">
+        <iframe
+          src={`${src}#toolbar=0&navpanes=0&view=FitH`}
+          title={`Pratinjau dokumen ${title}`}
+          className="h-full w-full border-0"
+        />
+      </div>
+    );
+  }
+
+  if (src && !failed) {
     return (
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 dark:border-white/12 dark:bg-[#141720]">
         <img

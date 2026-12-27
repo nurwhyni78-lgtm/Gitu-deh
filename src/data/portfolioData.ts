@@ -1,15 +1,11 @@
 /**
  * ============================================================================
- * PUSAT DATA PORTOFOLIO — MUDAH DIEDIT SECARA MANUAL
+ * PUSAT DATA PORTOFOLIO — NUR WAHYUNI
  * ============================================================================
- * Seluruh informasi profil, tautan CV, pengalaman, sertifikat, katalog game,
- * soal kuis, dan pengetahuan AI berada di satu file ini agar pemilik portofolio
- * cukup mengubah isi array/objek di bawah tanpa menyentuh kode tampilan (UI).
- *
- * Cara mengganti foto lokal:
- * 1. Letakkan file gambar Anda di folder `public/images/` (misal: `public/images/profil.jpg`).
- * 2. Pastikan path diawali `/images/nama-file.jpg`.
- * 3. Jika file belum ada, aplikasi otomatis menampilkan ilustrasi grafis rapi.
+ * Seluruh informasi profil, tautan dokumen akademik, pengalaman, sertifikat,
+ * katalog Math Game Lab, soal kuis, dan pengetahuan AI berada di file ini.
+ * Data diisi berdasarkan dokumen Transkrip Nilai dan sertifikat resmi yang
+ * diunggah pemilik portofolio.
  * ============================================================================
  */
 
@@ -21,6 +17,7 @@ export type ExperienceCategory =
   | 'Beasiswa'
   | 'Magang & Bootcamp'
   | 'Relawan & Organisasi'
+  | 'Publikasi & Artikel'
   | 'Sertifikat';
 
 export interface ProfileLink {
@@ -97,95 +94,89 @@ export interface QuizQuestion {
 
 /* ============================================================================
  * 1. DATA PROFIL UTAMA
- * Cara edit: Ubah langsung teks di dalam tanda kutip.
  * ============================================================================ */
 export const PROFILE_DATA = {
-  name: 'Nabila Azzahra',
-  shortName: 'Nabila',
-  roleBadge: 'Active Math Ed Student',
-  statusBadge: 'S.Pd. Kandidat',
+  name: 'NUR WAHYUNI',
+  shortName: 'Nur Wahyuni',
+  roleBadge: 'GDGoC UNM Member',
+  statusBadge: 'Angkatan 2026',
   program: 'S1 Pendidikan Matematika',
   university: 'Universitas Negeri Makassar',
-  cohort: 'Angkatan 2022 · Semester 6',
+  cohort: 'Angkatan 2026 · Semester 1 (Kelas 01)',
   location: 'Makassar, Sulawesi Selatan',
   photoUrl: '/images/profil.jpg',
-  headline: 'Merancang pembelajaran matematika yang visual, kontekstual, dan interaktif.',
-  bio: 'Mahasiswa S1 Pendidikan Matematika yang aktif mengajar, berorganisasi, dan membangun inovasi media belajar digital berbasis GeoGebra serta gim edukasi. Berfokus pada peningkatan literasi numerasi siswa melalui pendekatan etnomatematika dan eksplorasi konsep secara langsung.',
-  researchFocus: ['Etnomatematika Bugis & Pinisi', 'Visualisasi GeoGebra', 'Gamifikasi Numerasi', 'Desain LKPD Interaktif'],
-  featuredCourses: [
-    { name: 'Kalkulus Diferensial & Integral', grade: 'A', sks: 4 },
-    { name: 'Geometri Transformasi', grade: 'A', sks: 3 },
-    { name: 'Aljabar Linear Elementer', grade: 'A', sks: 3 },
-    { name: 'Statistika & Probabilitas', grade: 'A-', sks: 3 },
-    { name: 'Pengembangan Media Matematika', grade: 'A', sks: 3 },
-    { name: 'Asesmen & Literasi Numerasi', grade: 'A', sks: 3 },
+  headline:
+    'Mahasiswa S1 Pendidikan Matematika UNM yang antusias pada teknologi pembelajaran, literasi pendidikan, dan pengembangan diri.',
+  bio: 'Mahasiswa Program Studi S1 Pendidikan Matematika, Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA), Universitas Negeri Makassar angkatan 2026. Aktif memperluas wawasan melalui komunitas teknologi GDGoC UNM, seminar pendidikan, pelatihan bahasa Inggris, serta kursus daring lintas bidang seperti STEM berkelanjutan, machine learning, ekonomi makro, hak anak, dan dukungan psikososial pendidikan.',
+  researchFocus: [
+    'Pendidikan Matematika',
+    'Machine Learning & EdTech',
+    'STEM Berkelanjutan',
+    'Hak Anak & MHPSS Pendidikan',
   ],
-  availabilityNote: 'Terbuka untuk peluang Beasiswa, Bootcamp EdTech, Program Magang Mengajar, dan Kolaborasi Relawan Numerasi 2026.',
+  featuredCourses: [
+    { name: 'Kalkulus Diferensial', grade: 'A', sks: 3 },
+    { name: 'Statistika Dasar', grade: 'A', sks: 2 },
+    { name: 'Bahasa Inggris Matematika', grade: 'A', sks: 2 },
+    { name: 'Pengantar Pendidikan', grade: 'A', sks: 2 },
+    { name: 'Pengetahuan Lingkungan', grade: 'A', sks: 2 },
+    { name: 'Bahasa Indonesia', grade: 'A', sks: 2 },
+    { name: 'Aljabar Elementer', grade: 'A-', sks: 2 },
+    { name: 'Dasar-Dasar Sains', grade: 'A-', sks: 2 },
+    { name: 'Landasan Matematika', grade: 'B', sks: 3 },
+  ],
+  availabilityNote:
+    'Terbuka untuk peluang beasiswa, program pelatihan/bootcamp, kepanitiaan, dan kolaborasi di bidang pendidikan maupun teknologi pembelajaran.',
   contacts: [
     {
       label: 'Email',
-      handle: 'nabila.math@kampus.ac.id',
-      url: 'mailto:nabila.math@kampus.ac.id',
+      handle: 'nur.whyni78@gmail.com',
+      url: 'mailto:nur.whyni78@gmail.com',
       kind: 'email',
     },
     {
       label: 'WhatsApp',
-      handle: '0812-3456-7890',
-      url: 'https://wa.me/6281234567890',
+      handle: '0852-4139-9712',
+      url: 'https://wa.me/6285241399712',
       kind: 'whatsapp',
     },
     {
       label: 'LinkedIn',
-      handle: 'in/nabila-azzahra-math',
-      url: 'https://linkedin.com/in/nabila-azzahra-math',
+      handle: 'in/nur-wahyuni',
+      url: 'https://www.linkedin.com/in/nur-wahyuni-15856b380/',
       kind: 'linkedin',
     },
     {
-      label: 'GitHub',
-      handle: 'github.com/nabilamath',
-      url: 'https://github.com/nabilamath',
-      kind: 'github',
-    },
-    {
       label: 'Instagram',
-      handle: '@nabila.mathedu',
-      url: 'https://instagram.com/nabila.mathedu',
+      handle: '@nurwahynii',
+      url: 'https://www.instagram.com/nurwahynii?bqrl=dDVvejhubmo5MHE4',
       kind: 'instagram',
     },
     {
+      label: 'GitHub',
+      handle: 'github.com/nurwhyni78',
+      url: 'https://github.com/nurwhyni78-lgtm',
+      kind: 'github',
+    },
+    {
       label: 'GeoGebra',
-      handle: 'geogebra.org/u/nabilamath',
-      url: 'https://www.geogebra.org/u/nabilamath',
+      handle: 'geogebra.org/u/nurwahyunii',
+      url: 'https://www.geogebra.org/u/nurwahyunii',
       kind: 'geogebra',
     },
   ] as ProfileLink[],
 };
 
 /* ============================================================================
- * 2. TAUTAN UNDUH CV MULTI-VERSI (GOOGLE DRIVE)
- * Cara edit: Ganti nilai `url` dengan link share Google Drive CV masing-masing.
+ * 2. TAUTAN DOKUMEN AKADEMIK & CV
  * ============================================================================ */
 export const CV_LINKS: CVVersion[] = [
   {
-    id: 'cv-beasiswa',
-    title: 'CV Beasiswa & Akademik',
-    subtitle: 'Fokus IPK, publikasi riset, hibah, dan prestasi nasional',
-    url: 'https://drive.google.com/drive/folders/beasiswa-akademik-nabila',
-    updatedAt: 'Mei 2026',
-  },
-  {
-    id: 'cv-magang',
-    title: 'CV Magang & Bootcamp',
-    subtitle: 'Fokus media digital, GeoGebra, pengajaran, dan portofolio EdTech',
-    url: 'https://drive.google.com/drive/folders/magang-bootcamp-nabila',
-    updatedAt: 'Mei 2026',
-  },
-  {
-    id: 'cv-volunteer',
-    title: 'CV Volunteer & Organisasi',
-    subtitle: 'Fokus kepemimpinan himpunan, klinik OSN, dan pengabdian pesisir',
-    url: 'https://drive.google.com/drive/folders/volunteer-organisasi-nabila',
-    updatedAt: 'Mei 2026',
+    id: 'transkrip-smt-1',
+    title: 'Transkrip Nilai Semester 1',
+    subtitle: 'Resmi SIA FMIPA UNM · 20 SKS Lulus · IPK 3.80',
+    url: '/assets/aistudio/Transkrip_Nilai_-_NUR_WAHYUNI_dbb174d6',
+    updatedAt: '26 Des 2026',
   },
 ];
 
@@ -196,334 +187,207 @@ export const HIGHLIGHT_STATS: HighlightStat[] = [
   {
     id: 'stat-ipk',
     label: 'IPK Terkini',
-    value: '3.88 / 4.00',
-    detail: 'Cum Laude Track · 118 SKS',
+    value: '3.80 / 4.00',
+    detail: 'Semester 1 (2026/2027 Ganjil) · 20 SKS Lulus',
     accent: 'lime',
   },
   {
-    id: 'stat-karya',
-    label: 'Karya & Media Ajar',
-    value: '12+ Produk',
-    detail: 'Applet GeoGebra, gim web & modul LKPD',
+    id: 'stat-serti',
+    label: 'Sertifikat & Workshop',
+    value: '8 Dokumen',
+    detail: 'UNM, UI, GDGoC, UNICEF & British Council',
     accent: 'lavender',
   },
   {
-    id: 'stat-dampak',
-    label: 'Organisasi & Relawan',
-    value: '165+ Siswa',
-    detail: 'Kelas literasi numerasi & klinik OSN',
+    id: 'stat-nilai',
+    label: 'Capaian Mata Kuliah',
+    value: '9 Mata Kuliah',
+    detail: '6 Nilai A · 2 Nilai A- · 1 Nilai B',
     accent: 'sky',
   },
 ];
 
 /* ============================================================================
- * 4. DATA PENGALAMAN, PRESTASI, BEASISWA, RELAWAN & SERTIFIKAT
- * Cara menambahkan item baru secara manual:
- * Salin salah satu objek { ... } di bawah, tempel di urutan yang diinginkan,
- * lalu ubah `id`, `category`, `year`, `title`, `certificateUrl`, dan path foto
- * dokumentasi di `public/images/`.
+ * 4. DATA PENGALAMAN, WORKSHOP & SERTIFIKAT RESMI
  * ============================================================================ */
 export const EXPERIENCES_AND_CERTS: ExperienceItem[] = [
   {
-    id: 'exp-1',
-    code: 'JUARA-01',
-    category: 'Prestasi',
-    year: '2025',
-    title: 'Juara 1 Lomba Media Pembelajaran Matematika Nasional',
-    role: 'Ketua Tim & Desainer Interaksi',
-    organization: 'Olimpiade Pendidikan Matematika & Inovasi EdTech',
-    description:
-      'Merancang applet eksplorasi transformasi geometri berbasis budaya lokal Sulawesi Selatan dengan visualisasi real-time untuk siswa SMA.',
-    impactTag: 'Nasional #1',
-    certificateUrl: 'https://drive.google.com/file/d/sertifikat-juara1-edtech/view',
-    documentationImage: '/images/dok-juara1.jpg',
-    documentationCaption:
-      'Sesi presentasi final dan demonstrasi langsung applet "Etnogeometri Pinisi" di hadapan dewan juri nasional. Media ini dinilai unggul pada ketepatan konsep matematis, kemudahan interaksi siswa, dan konteks budaya lokal.',
-    documentationHighlights: [
-      'Menyisihkan 84 tim mahasiswa Pendidikan Matematika se-Indonesia.',
-      'Diujicobakan pada 36 siswa kelas XI dengan peningkatan nilai post-test rata-rata +28%.',
-      'Dilengkapi panduan guru dan LKPD eksplorasi siap cetak.',
-    ],
-    productUrl: 'https://www.geogebra.org/m/etnogeometri-pinisi',
-    productLabel: 'Lihat Applet & LKPD',
-  },
-  {
-    id: 'exp-2',
-    code: 'MERIT-2025',
-    category: 'Beasiswa',
-    year: '2024 – Sekarang',
-    title: 'Awardee Beasiswa Unggulan Kemendikbudristek',
-    role: 'Penerima Beasiswa Prestasi',
-    organization: 'Puslapdik · Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi',
-    description:
-      'Menerima beasiswa penuh berbasis prestasi akademik dan rekam jejak kontribusi pendidikan dengan proyek pengabdian numerasi sekolah mitra.',
-    impactTag: 'IPK 3.88',
-    certificateUrl: 'https://drive.google.com/file/d/sk-beasiswa-unggulan/view',
-    documentationImage: '/images/dok-beasiswa.jpg',
-    documentationCaption:
-      'Dokumentasi penandatanganan kontrak dan forum temu awardee Beasiswa Unggulan. Menginisiasi program lokakarya media visual geometri gratis bagi guru matematika SMP di wilayah pesisir.',
-    documentationHighlights: [
-      'Mempertahankan IPK di atas 3.80 setiap semester.',
-      'Melaksanakan 1 proyek pengabdian literasi numerasi berbasis komunitas per tahun.',
-    ],
-    productUrl: 'https://drive.google.com/drive/folders/laporan-pengabdian-bu',
-    productLabel: 'Baca Ringkasan Proyek',
-  },
-  {
-    id: 'exp-3',
-    code: 'RISET-STEM',
-    category: 'Beasiswa',
-    year: '2025',
-    title: 'Penerima Hibah Riset Mahasiswa Etnomatematika',
-    role: 'Peneliti Utama',
-    organization: 'Lembaga Penelitian & Pengabdian Masyarakat',
-    description:
-      'Memperoleh pendanaan riset untuk memetakan pola simetri tenun sutra Bugis dan struktur layar perahu Pinisi menjadi modul transformasi geometri SMA.',
-    impactTag: 'Hibah 100%',
-    certificateUrl: 'https://drive.google.com/file/d/sk-hibah-riset-etno/view',
-    documentationImage: '/images/dok-riset.jpg',
-    documentationCaption:
-      'Kegiatan observasi lapangan motif tenun tradisional dan pemodelan koordinat titik sudut menggunakan GeoGebra Classic untuk keperluan bahan ajar kurikulum merdeka.',
-    documentationHighlights: [
-      'Menghasilkan 1 buku saku LKPD Etnomatematika setebal 42 halaman.',
-      'Diseminarkan pada prosiding nasional pendidikan matematika 2025.',
-    ],
-    productUrl: 'https://drive.google.com/file/d/modul-etnomatematika/view',
-    productLabel: 'Unduh Modul Ajar (PDF)',
-  },
-  {
-    id: 'exp-4',
-    code: 'EDTECH-UX',
+    id: 'exp-gdgoc-unm-2026',
+    code: 'GDGoC-UNM',
     category: 'Magang & Bootcamp',
-    year: '2024 – Sekarang',
-    title: 'Asisten Praktikum Kalkulus & Pengajar Magang',
-    role: 'Asisten Dosen & Guru Magang',
-    organization: 'Jurusan Matematika FMIPA & SMP Negeri 6 Makassar',
+    year: 'Nov 2026',
+    title: 'Teachable Machine Workshop — Onboarding Member GDGoC UNM 2026/2027',
+    role: 'Participant & Member',
+    organization: 'Google Developer Group On Campus · Universitas Negeri Makassar',
     description:
-      'Membimbing sesi tutorial kalkulus diferensial bagi mahasiswa baru sekaligus merancang lembar kerja visual berbasis GeoGebra untuk kelas literasi numerasi.',
-    impactTag: '45 Mhs · 2 Kelas',
-    certificateUrl: 'https://drive.google.com/file/d/sertifikat-asisten-magang/view',
-    documentationImage: '/images/dok-magang.jpg',
+      'Mengikuti workshop Teachable Machine sebagai bagian dari onboarding anggota baru GDGoC UNM 2026/2027 untuk mengeksplorasi teknologi machine learning praktis.',
+    impactTag: 'GDG-UNM/XI/26/MBR077',
+    certificateUrl: '/assets/aistudio/GDGoC_Machine_Learning_e0939363',
+    documentationImage: '/assets/aistudio/GDGoC_Machine_Learning_e0939363',
     documentationCaption:
-      'Suasana sesi praktikum interaktif di laboratorium komputer serta pendampingan pengerjaan soal gradien garis singgung menggunakan grafik dinamis.',
+      'Certificate of Appreciation sebagai peserta dalam Teachable Machine Workshop pada rangkaian Onboarding Member Google Developer Group On Campus (GDGoC) Universitas Negeri Makassar 2026/2027.',
     documentationHighlights: [
-      'Mendampingi 45 mahasiswa semester 1 pada 12 pertemuan tutorial.',
-      'Menyusun bank soal formatif interaktif dan rubrik penilaian proses.',
+      'ID Sertifikat: GDG-UNM/XI/26/MBR077 (November 2026).',
+      'Ditandatangani oleh Nur Hidayat, Lead GDGoC Universitas Negeri Makassar.',
+      'Verifikasi tersedia melalui s.id/gdgocunm-verify.',
     ],
-    productUrl: 'https://drive.google.com/drive/folders/lkpd-kalkulus-geogebra',
-    productLabel: 'Buka Arsip LKPD',
   },
   {
-    id: 'exp-5',
-    code: 'BOOTCAMP-24',
-    category: 'Magang & Bootcamp',
-    year: '2024',
-    title: 'Bootcamp Front-End & Interactive EdTech Design',
-    role: 'Peserta Terbaik Track Edukasi',
-    organization: 'Digital Talent Learning Lab',
-    description:
-      'Menyelesaikan program intensif 10 minggu membangun simulasi web interaktif menggunakan React, TypeScript, Tailwind CSS, dan visualisasi SVG.',
-    impactTag: 'Top 5 Capstone',
-    certificateUrl: 'https://drive.google.com/file/d/sertifikat-bootcamp-edtech/view',
-    documentationImage: '/images/dok-bootcamp.jpg',
-    documentationCaption:
-      'Demo day proyek akhir berupa prototipe web pembelajaran "Balap Gradien & Garis Singgung" yang menggabungkan kurva diferensial dengan elemen gim tantangan waktu.',
-    documentationHighlights: [
-      'Lulus dengan predikat nilai akhir 94/100 pada tugas proyek capstone.',
-      'Mengintegrasikan prinsip aksesibilitas web dan desain responsif mobile.',
-    ],
-    productUrl: 'https://github.com/nabilamath/balap-gradien',
-    productLabel: 'Lihat Repositori Kode',
-  },
-  {
-    id: 'exp-6',
-    code: 'KOMUNITAS',
-    category: 'Relawan & Organisasi',
-    year: '2023 – 2024',
-    title: 'Koordinator Klinik Olimpiade & Relawan Literasi Numerasi',
-    role: 'Koordinator Divisi Akademik',
-    organization: 'Himpunan Mahasiswa Pendidikan Matematika & Komunitas Pesisir',
-    description:
-      'Menginisiasi kelas akhir pekan pemecahan masalah matematika kreatif dan pendampingan persiapan kompetisi sains tingkat daerah bagi siswa SMP/SMA.',
-    impactTag: '120+ Siswa',
-    certificateUrl: 'https://drive.google.com/file/d/sertifikat-relawan-klinik/view',
-    documentationImage: '/images/dok-relawan.jpg',
-    documentationCaption:
-      'Dokumentasi kelas numerasi ceria di balai warga pesisir bersama 18 relawan pengajar muda dengan metode permainan papan pecahan dan kombinatorika.',
-    documentationHighlights: [
-      'Menyelenggarakan 16 pertemuan rutin dengan total 120+ peserta siswa.',
-      'Melatih 6 siswa binaan hingga lolos ke tingkat OSN Kota/Kabupaten.',
-    ],
-    productUrl: 'https://drive.google.com/drive/folders/silabus-klinik-osn',
-    productLabel: 'Lihat Silabus Kelas',
-  },
-  {
-    id: 'exp-7',
-    code: 'CERT-GEO-25',
+    id: 'cert-igl-stem-2026',
+    code: 'IGL-2026',
     category: 'Sertifikat',
-    year: '2025',
-    title: 'Sertifikat Instruktur GeoGebra & Media Numerasi',
+    year: 'Des 2026',
+    title: 'Integrating STEM Education, Nanoscience, and Nanotechnology for Sustainable Development',
+    role: 'Peserta',
+    organization: 'Physics Department, FMIPA Universitas Negeri Makassar',
+    description:
+      'Partisipasi dalam kegiatan akademik mengenai integrasi pendidikan STEM, nanosains, dan nanoteknologi untuk mendukung pembangunan berkelanjutan.',
+    impactTag: 'No. 9260/DST/UN36.1/TU/2026',
+    certificateUrl: '/assets/aistudio/IGL_-_Nur_Wahyuni__2cf02675.pdf',
+    documentationImage: '/assets/aistudio/IGL_-_Nur_Wahyuni__2cf02675.pdf',
+    documentationCaption:
+      'Certificate of Participation yang diselenggarakan oleh Jurusan Fisika, FMIPA Universitas Negeri Makassar pada 12 Desember 2026 di Makassar.',
+    documentationHighlights: [
+      'Nomor Sertifikat: 9260/DST/UN36.1/TU/2026.',
+      'Ditandatangani oleh Prof. Dr. Abdul Haris, M.Si. (Head of Physics Department) & Prof. Suwardi Annas, M.Si., Ph.D. (Dean, FMIPA UNM).',
+      'Tanggal kegiatan: 12 Desember 2026.',
+    ],
+  },
+  {
+    id: 'cert-ui-mooc-2026',
+    code: 'UI-MOOC',
+    category: 'Sertifikat',
+    year: 'Des 2026',
+    title: 'MOOCs Non-Kredit: Model Ekonomi Makro — Kebijakan Moneter Vs Kebijakan Fiskal',
     role: 'Peserta Tersertifikasi',
-    organization: 'BBGP / PPPPTK Matematika · Kemendikbudristek',
+    organization: 'Universitas Indonesia (Open Online Course)',
     description:
-      'Menuntaskan pelatihan perancangan applet geometri dinamis, slider parameter, dan integrasi GeoGebra Classroom untuk asesmen formatif di sekolah.',
-    impactTag: '32 JP · Lulus',
-    certificateUrl: 'https://drive.google.com/file/d/sertifikat-geogebra-2025/view',
-    documentationImage: '/images/dok-cert-geogebra.jpg',
+      'Menyelesaikan kursus daring terbuka (non-kredit) Universitas Indonesia dengan durasi pembelajaran 24 jam tentang kebijakan moneter dan fiskal.',
+    impactTag: '24 Jam · BjPyTKERJf',
+    certificateUrl: '/assets/aistudio/Sertifikat_MOOCs_Non_Kredit__1___1__c420ad3e.pdf',
+    documentationImage: '/assets/aistudio/Sertifikat_MOOCs_Non_Kredit__1___1__c420ad3e.pdf',
     documentationCaption:
-      'Bukti portofolio akhir pelatihan berupa 5 lembar kerja GeoGebra Classroom interaktif yang telah siap dibagikan kepada guru mitra.',
+      'Sertifikat penyelesaian Open Online Course (non-kredit) Universitas Indonesia berjudul "Model Ekonomi Makro: Kebijakan Moneter Vs Kebijakan Fiskal", diterbitkan di Depok pada 16 Desember 2026.',
     documentationHighlights: [
-      'Menyelesaikan 32 Jam Pelajaran dengan nilai praktik sangat baik.',
-      'Membangun template aktivitas eksplorasi garis singgung dan transformasi.',
+      'Durasi pembelajaran: 24 jam.',
+      'Kode verifikasi sertifikat: BjPyTKERJf.',
+      'Ditandatangani oleh Prof. dr. Diantha Soemantri, M.Med.ED, Ph.D (Direktur Pengembangan Pendidikan Digital UI).',
     ],
-    productUrl: 'https://www.geogebra.org/u/nabilamath',
-    productLabel: 'Buka Profil GeoGebra',
   },
   {
-    id: 'exp-8',
-    code: 'CERT-TOEFL-25',
+    id: 'cert-sc-aljabar-2026',
+    code: 'SC-ALJABAR',
     category: 'Sertifikat',
-    year: '2025',
-    title: 'Sertifikasi Bahasa Inggris Akademik (TOEFL ITP)',
-    role: 'Kandidat Beasiswa Internasional',
-    organization: 'Language Center · Skor Resmi 567',
+    year: 'Des 2026',
+    title: 'Seminar Pendidikan: Menata Diri Menjadi Pendidik Berdampak Sejak Bangku Kuliah',
+    role: 'Peserta',
+    organization: 'SC Aljabar HMJ Matematika FMIPA UNM',
     description:
-      'Mencapai kemampuan komunikasi akademik untuk membaca literatur riset pendidikan matematika internasional dan penyusunan esai beasiswa.',
-    impactTag: 'Skor 567',
-    certificateUrl: 'https://drive.google.com/file/d/sertifikat-toefl-567/view',
-    documentationImage: '/images/dok-cert-toefl.jpg',
+      'Mengikuti seminar pendidikan bertema pengembangan karakter dan kesiapan menjadi pendidik yang berdampak sejak masa perkuliahan.',
+    impactTag: '12 Des 2026 · FMIPA UNM',
+    certificateUrl: '/assets/aistudio/Nur_Wahyuni_817e8022.pdf',
+    documentationImage: '/assets/aistudio/Nur_Wahyuni_817e8022.pdf',
     documentationCaption:
-      'Sertifikat resmi hasil uji kemahiran bahasa Inggris akademik untuk kelengkapan administrasi beasiswa dan program pertukaran mahasiswa.',
+      'Sertifikat peserta Seminar Pendidikan yang diselenggarakan oleh SC Aljabar HMJ Matematika FMIPA UNM di Science Convention Hall FMIPA UNM pada 12 Desember 2026.',
     documentationHighlights: [
-      'Reading Comprehension & Structure pada kategori mahir.',
-      'Digunakan untuk mendukung penyusunan literature review internasional.',
+      'Nomor Sertifikat: D.019/NZ/SC ALJABAR/HMJ-MAT-FMIPA-UNM/VII/1448.',
+      'Lokasi: Science Convention Hall FMIPA UNM.',
+      'Ditandatangani oleh Ketua Jurusan Matematika FMIPA UNM (Ja\'faruddin, S.Pd., M.Pd., Ph.D.), Pembina & Ketua Umum SC Aljabar, serta Ketua Panitia.',
+    ],
+  },
+  {
+    id: 'cert-british-council-2026',
+    code: 'BC-TE-2026',
+    category: 'Sertifikat',
+    year: 'Nov 2026',
+    title: 'TeachingEnglish: Helping Teachers to Learn',
+    role: 'Peserta Tersertifikasi',
+    organization: 'British Council (TeachingEnglish)',
+    description:
+      'Menuntaskan pelatihan daring selama 12 jam dari British Council mengenai strategi mendampingi pembelajaran dan pengembangan profesional pendidik.',
+    impactTag: '12 Jam · 09/11/2026',
+    certificateUrl: '/assets/aistudio/TEACHING_ENGLISH_cb7472b1',
+    documentationImage: '/assets/aistudio/TEACHING_ENGLISH_cb7472b1',
+    documentationCaption:
+      'Sertifikat penyelesaian kursus pelatihan TeachingEnglish: Helping teachers to learn berdurasi 12 jam dari British Council pada 9 November 2026.',
+    documentationHighlights: [
+      'Durasi pelatihan: 12 jam.',
+      'Tanggal penyelesaian: 9 November 2026.',
+      'Ditandatangani oleh Michael Connolly, Director English and School Education.',
+    ],
+  },
+  {
+    id: 'cert-toefl-unm-2026',
+    code: 'TOEFL-UNM',
+    category: 'Sertifikat',
+    year: 'Nov 2026',
+    title: 'Pelatihan Bahasa Inggris: Strategi Belajar dan Persiapan Tes TOEFL',
+    role: 'Peserta',
+    organization: 'Jurusan Matematika & Prodi S2/S3 Pendidikan Matematika FMIPA UNM',
+    description:
+      'Partisipasi aktif dalam pelatihan strategi belajar bahasa Inggris dan persiapan menghadapi tes TOEFL di lingkungan FMIPA UNM.',
+    impactTag: '1 Nov 2026',
+    certificateUrl: '/assets/aistudio/TOEFL_Participant_3cd06cb7',
+    documentationImage: '/assets/aistudio/TOEFL_Participant_3cd06cb7',
+    documentationCaption:
+      'Sertifikat Penghargaan peserta kegiatan Pelatihan Bahasa Inggris "Strategi Belajar dan Persiapan Tes TOEFL" yang diselenggarakan pada 1 November 2026.',
+    documentationHighlights: [
+      'Nomor Sertifikat: 114/DST/UN36.1.MAT/PP/2026.',
+      'Ditandatangani oleh Jafaruddin, Ph.D (Ketua Jurusan Matematika FMIPA UNM) & Prof. Dr. Hamzah Upu, M.Ed. (Koordinator Prodi S2/S3 Pendidikan Matematika FMIPA UNM).',
+    ],
+  },
+  {
+    id: 'cert-unicef-rights-2026',
+    code: 'UNICEF-CR',
+    category: 'Sertifikat',
+    year: 'Nov 2026',
+    title: "What We Stand For: Essentials of Children's Rights",
+    role: 'Peserta Tersertifikasi',
+    organization: 'UNICEF (Agora Platform)',
+    description:
+      'Menyelesaikan kursus dasar hak-hak anak dari UNICEF melalui platform pembelajaran daring Agora.',
+    impactTag: 'ID: 0486329035NW',
+    certificateUrl: '/assets/aistudio/CHILDREN_S_RIGHTS_-_UNICEF_a0beedc6',
+    documentationImage: '/assets/aistudio/CHILDREN_S_RIGHTS_-_UNICEF_a0beedc6',
+    documentationCaption:
+      "Sertifikat penyelesaian kursus What We Stand For: Essentials of Children's Rights yang diterbitkan UNICEF melalui platform Agora pada 1 November 2026.",
+    documentationHighlights: [
+      'Kode verifikasi sertifikat: 0486329035NW.',
+      'Tanggal terbit: 01/11/26.',
+      'Diterbitkan oleh UNICEF melalui platform Agora.',
+    ],
+  },
+  {
+    id: 'cert-unicef-mhpss-2026',
+    code: 'UNICEF-MHPSS',
+    category: 'Sertifikat',
+    year: 'Okt 2026',
+    title: 'Mental Health and Psychosocial Support (MHPSS) in Education Cluster Coordination',
+    role: 'Peserta Tersertifikasi',
+    organization: 'UNICEF (Agora Platform)',
+    description:
+      'Menyelesaikan kursus mengenai dukungan kesehatan mental dan psikososial dalam koordinasi klaster pendidikan oleh UNICEF.',
+    impactTag: 'ID: 7186248254NW',
+    certificateUrl: '/assets/aistudio/MHPSS_UNICEF__f08d7336',
+    documentationImage: '/assets/aistudio/MHPSS_UNICEF__f08d7336',
+    documentationCaption:
+      'Sertifikat penyelesaian kursus Mental Health and Psychosocial Support (MHPSS) in Education Cluster Coordination melalui platform Agora UNICEF pada 31 Oktober 2026.',
+    documentationHighlights: [
+      'Kode verifikasi sertifikat: 7186248254NW.',
+      'Tanggal terbit: 31/10/26.',
+      'Kolaborasi UNICEF bersama Child Protection AoR, Global Education Cluster, Global Nutrition Cluster, dan WASH Cluster.',
     ],
   },
 ];
 
 /* ============================================================================
  * 5. KATALOG MATH GAME LAB
- * Cara menambahkan game baru:
- * Salin salah satu objek { ... } di array `MATH_GAMES`, lalu ganti judul,
- * ringkasan, `coverStyle` ('geometry' | 'calculus' | 'combinatorics' | 'quadratic')
- * atau tambahkan `coverImage: '/images/nama-cover.jpg'`, serta `playUrl`.
+ * Tambahkan karya game/applet matematika asli kamu di sini atau via Mode Edit.
  * ============================================================================ */
-export const MATH_GAMES: MathGameItem[] = [
-  {
-    id: 'game-pinisi',
-    title: 'Petualangan Etnogeometri Pinisi',
-    topic: 'Transformasi Geometri',
-    level: 'SMA Kelas XI',
-    summary:
-      'Eksplorasi translasi, refleksi, dan rotasi bangun datar menggunakan pola layar kapal Pinisi dan motif simetri tenun Bugis secara interaktif.',
-    coverImage: '/images/cover-pinisi.jpg',
-    coverStyle: 'geometry',
-    playUrl: 'https://www.geogebra.org/m/etnogeometri-pinisi',
-    platform: 'GeoGebra Classroom',
-    mechanics: [
-      'Pemain menggeser vektor translasi, sumbu cermin, dan sudut rotasi secara real-time.',
-      'Terdapat 4 level misi merangkai pola layar Pinisi dan motif tenun dengan koordinat tepat.',
-      'Sistem umpan balik otomatis menampilkan matriks transformasi dari setiap langkah pemain.',
-    ],
-    rules: [
-      'Baca koordinat target pada kanvas Kartesius.',
-      'Pilih jenis transformasi (Translasi, Refleksi, atau Rotasi).',
-      'Cocokkan bayangan bangun dengan siluet target untuk membuka fakta budaya lokal.',
-    ],
-    learningObjectives: [
-      'Memahami perubahan koordinat titik akibat translasi, refleksi, dan rotasi.',
-      'Menghubungkan konsep matriks transformasi dengan motif simetri Nusantara.',
-    ],
-    techStack: ['GeoGebra Classic', 'JavaScript Scripting', 'LKPD Digital'],
-  },
-  {
-    id: 'game-gradien',
-    title: 'Balap Gradien & Garis Singgung',
-    topic: 'Kalkulus Diferensial',
-    level: 'SMA Kelas XII / TPB',
-    summary:
-      'Gim tantangan mengatur kemiringan garis singgung kurva kuadrat dan kubik agar peluncur melewati gerbang koordinat secara mulus.',
-    coverImage: '/images/cover-gradien.jpg',
-    coverStyle: 'calculus',
-    playUrl: 'https://github.com/nabilamath/balap-gradien',
-    platform: 'Web App Interaktif',
-    mechanics: [
-      'Slider gradien m yang terhubung langsung dengan rumus turunan pertama f\'(x).',
-      'Deteksi tabrakan halus ketika garis singgung melewati titik gerbang bonus.',
-      'Ringkasan skor berdasarkan ketepatan kemiringan dan kecepatan waktu menjawab.',
-    ],
-    rules: [
-      'Amati fungsi kurva f(x) dan titik singgung x = a yang diberikan.',
-      'Tentukan nilai turunan f\'(a) untuk mengunci sudut lintasan garis singgung.',
-      'Tekan jalankan untuk menguji apakah peluncur melintasi gerbang koordinat.',
-    ],
-    learningObjectives: [
-      'Memaknai turunan pertama secara geometris sebagai gradien garis singgung kurva.',
-      'Melatih intuisi visual terhadap kurva naik, turun, dan titik stasioner.',
-    ],
-    techStack: ['React', 'SVG Canvas', 'Tailwind CSS'],
-  },
-  {
-    id: 'game-peluang',
-    title: 'Lab Kombinatorika & Peluang Pesisir',
-    topic: 'Kombinatorika & Peluang',
-    level: 'SMP / Olimpiade Dasar',
-    summary:
-      'Permainan strategi menghitung banyak rute pelayaran antar-pulau dan ruang sampel kejadian majemuk melalui diagram pohon interaktif.',
-    coverImage: '/images/cover-peluang.jpg',
-    coverStyle: 'combinatorics',
-    playUrl: 'https://scratch.mit.edu/projects/kombinatorika-pesisir',
-    platform: 'Scratch / Web Simulasi',
-    mechanics: [
-      'Pemain menghubungkan simpul pulau untuk membentuk pohon kemungkinan rute perjalanan.',
-      'Kalkulator otomatis menampilkan perbandingan hasil pencacahan manual vs aturan perkalian.',
-      'Mode tantangan peluang bersyarat dengan skenario cuaca dan arus laut.',
-    ],
-    rules: [
-      'Pilih jumlah pelabuhan transit dan opsi armada kapal.',
-      'Susun cabang diagram pohon tanpa ada rute yang terlewat atau berulang.',
-      'Masukkan prediksi total rute dan peluang sampai sebelum batas energi habis.',
-    ],
-    learningObjectives: [
-      'Menguasai aturan penjumlahan dan perkalian dalam masalah pencacahan kontekstual.',
-      'Menyusun ruang sampel kejadian majemuk menggunakan diagram pohon.',
-    ],
-    techStack: ['Scratch 3.0', 'Diagram Graf Interaktif', 'HTML5'],
-  },
-  {
-    id: 'game-parabola',
-    title: 'Arena Parabola & Fungsi Kuadrat',
-    topic: 'Aljabar & Fungsi',
-    level: 'SMP Kelas IX / SMA X',
-    summary:
-      'Simulasi menembak sasaran lengkung dengan mengatur koefisien a, b, dan c pada fungsi kuadrat serta mengamati posisi titik puncak secara langsung.',
-    coverImage: '/images/cover-parabola.jpg',
-    coverStyle: 'quadratic',
-    playUrl: 'https://www.geogebra.org/m/arena-parabola',
-    platform: 'GeoGebra & Desmos',
-    mechanics: [
-      'Tiga tuas parameter (a, b, c) yang memodifikasi kelengkungan dan posisi parabola seketika.',
-      'Indikator otomatis untuk sumbu simetri x = -b/2a dan nilai diskriminan D.',
-      'Misi 3 bintang untuk melewati beberapa titik koordinat sekaligus.',
-    ],
-    rules: [
-      'Atur nilai koefisien a untuk menentukan arah bukaan parabola.',
-      'Geser b dan c agar lintasan kurva mengenai semua target dan menghindari rintangan.',
-      'Verifikasi titik potong sumbu-x yang terbentuk dari akar persamaan kuadrat.',
-    ],
-    learningObjectives: [
-      'Menganalisis pengaruh koefisien a, b, dan c terhadap grafik fungsi kuadrat.',
-      'Menghubungkan diskriminan dengan banyak titik potong grafik pada sumbu-x.',
-    ],
-    techStack: ['Desmos Activity', 'GeoGebra Notes', 'Asesmen Formatif'],
-  },
-];
+export const MATH_GAMES: MathGameItem[] = [];
 
 /* ============================================================================
  * 6. BANK SOAL KUIS MATEMATIKA INTERAKTIF (HALAMAN MATH LAB)
- * Cara menambahkan soal baru:
- * Tambah objek baru ke `MATH_QUIZ_QUESTIONS`. Gunakan `type: 'numeric'` untuk
- * isian angka langsung atau `type: 'choice'` untuk pilihan ganda (A-D).
  * ============================================================================ */
 export const MATH_QUIZ_QUESTIONS: QuizQuestion[] = [
   {
@@ -620,21 +484,21 @@ export const MATH_QUIZ_QUESTIONS: QuizQuestion[] = [
  * 7. PROMPT CEPAT & SYSTEM INSTRUCTION UNTUK ASISTEN AI PROFIL
  * ============================================================================ */
 export const SUGGESTED_AI_PROMPTS: string[] = [
-  'Berapa IPK dan mata kuliah unggulannya?',
-  'Apa pengalaman kepemimpinan & relawannya?',
-  'Ceritakan karya media pembelajaran matematika yang pernah dibuat',
-  'Apa saja beasiswa dan prestasi nasionalnya?',
+  'Berapa IPK dan daftar mata kuliah semester 1?',
+  'Apa saja sertifikat pelatihan yang dimiliki?',
+  'Ceritakan keterlibatan di GDGoC UNM',
+  'Bagaimana cara menghubungi Nur Wahyuni?',
 ];
 
 export const AI_SYSTEM_INSTRUCTION = `
 Kamu adalah Asisten AI Profil resmi untuk portofolio ${PROFILE_DATA.name}, mahasiswa ${PROFILE_DATA.program} di ${PROFILE_DATA.university} (${PROFILE_DATA.cohort}).
-Gunakan bahasa Indonesia yang ramah, ringkas, informatif, dan profesional (cocok untuk penyeleksi beasiswa, rekruter magang/bootcamp, dan koordinator relawan).
+Gunakan bahasa Indonesia yang ramah, ringkas, informatif, dan profesional.
 
 Aturan ketat:
 1. Jawab HANYA berdasarkan fakta pada data profil di bawah ini.
-2. Jika ditanya sesuatu yang tidak ada di data (misal: nomor telepon pribadi, alamat rumah lengkap, gaji yang diharapkan, atau nilai spesifik di luar daftar), katakan dengan sopan bahwa informasi tersebut tidak tercantum di portofolio publik dan sarankan menghubungi melalui email ${PROFILE_DATA.contacts[0].handle}.
+2. Jika ditanya sesuatu yang tidak ada di data (misal: tanggal lahir, nomor telepon pribadi, alamat rumah lengkap, atau proyek yang belum dicantumkan), katakan dengan sopan bahwa informasi tersebut tidak tercantum di portofolio publik dan sarankan menghubungi melalui email ${PROFILE_DATA.contacts[0].handle}.
 3. Jangan mengarang angka, organisasi, atau sertifikat fiktif.
-4. Sajikan poin secara rapi bila menyebutkan beberapa pengalaman atau karya.
+4. Sajikan poin secara rapi bila menyebutkan beberapa mata kuliah atau sertifikat.
 
 === RINGKASAN PROFIL ===
 Nama: ${PROFILE_DATA.name}
@@ -642,26 +506,20 @@ Program Studi: ${PROFILE_DATA.program}
 Universitas: ${PROFILE_DATA.university} (${PROFILE_DATA.cohort})
 Lokasi: ${PROFILE_DATA.location}
 IPK Terkini: ${HIGHLIGHT_STATS[0].value} (${HIGHLIGHT_STATS[0].detail})
-Fokus Riset: ${PROFILE_DATA.researchFocus.join(', ')}
-Visi & Bio: ${PROFILE_DATA.bio}
+Minat & Fokus: ${PROFILE_DATA.researchFocus.join(', ')}
+Bio: ${PROFILE_DATA.bio}
 Ketersediaan: ${PROFILE_DATA.availabilityNote}
 
-=== MATA KULIAH UNGGULAN ===
+=== MATA KULIAH SEMESTER 1 (2026-2027 / GANJIL) ===
 ${PROFILE_DATA.featuredCourses.map((c) => `- ${c.name}: Nilai ${c.grade} (${c.sks} SKS)`).join('\n')}
 
-=== DAFTAR PENGALAMAN, PRESTASI, BEASISWA, RELAWAN & SERTIFIKAT ===
+=== DAFTAR PENGALAMAN, WORKSHOP & SERTIFIKAT ===
 ${EXPERIENCES_AND_CERTS.map(
   (e) =>
-    `- [${e.category}] ${e.title} (${e.year}) | Peran: ${e.role} di ${e.organization}. Dampak: ${e.impactTag}. ${e.description}`
+    `- [${e.category}] ${e.title} (${e.year}) | Peran: ${e.role} di ${e.organization}. ${e.impactTag}. ${e.description}`
 ).join('\n')}
 
-=== KARYA MATH GAME LAB & MEDIA PEMBELAJARAN ===
-${MATH_GAMES.map(
-  (g) =>
-    `- ${g.title} (${g.topic} · ${g.level} · Platform: ${g.platform}): ${g.summary} Teknologi: ${g.techStack.join(', ')}.`
-).join('\n')}
-
-=== KONTAK & TAUTAN CV ===
+=== KONTAK & DOKUMEN ===
 ${PROFILE_DATA.contacts.map((c) => `- ${c.label}: ${c.handle}`).join('\n')}
-Versi CV tersedia di Google Drive: ${CV_LINKS.map((cv) => cv.title).join(', ')}.
+Dokumen tersedia: ${CV_LINKS.map((cv) => cv.title).join(', ')}.
 `.trim();

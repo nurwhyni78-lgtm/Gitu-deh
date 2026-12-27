@@ -285,7 +285,7 @@ export function ProfilePage({ onNavigate, score, streak }: ProfilePageProps) {
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#BEF264] px-5 py-2.5 text-sm font-bold text-[#1A2E05] shadow-sm transition-all duration-150 hover:bg-[#a9e845]"
                 >
                   <Download className="h-4 w-4 shrink-0" />
-                  <span>Unduh CV ({cvLinks.length} Versi)</span>
+                  <span>CV & Transkrip ({cvLinks.length})</span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 transition-transform duration-150 ${cvMenuOpen ? 'rotate-180' : ''}`}
                   />
@@ -297,7 +297,7 @@ export function ProfilePage({ onNavigate, score, streak }: ProfilePageProps) {
                     className="modal-enter absolute left-0 top-[calc(100%+10px)] z-30 w-80 max-w-[calc(100vw-3rem)] rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-2xl backdrop-blur-2xl dark:border-white/15 dark:bg-[#1B1F29]/95"
                   >
                     <p className="px-3 pb-1.5 pt-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                      Pilih Versi CV (Google Drive)
+                      Pilih Dokumen Akademik
                     </p>
                     <div className="space-y-1">
                       {cvLinks.map((cv) => (
@@ -502,10 +502,10 @@ export function ProfilePage({ onNavigate, score, streak }: ProfilePageProps) {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-baseline gap-2">
               <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Mata Kuliah Unggulan
+                Mata Kuliah Semester 1
               </h2>
               <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                {profile.featuredCourses.length} pilihan
+                {profile.featuredCourses.length} mata kuliah
               </span>
             </div>
             {editMode && (

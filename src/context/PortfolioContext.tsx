@@ -40,7 +40,8 @@ import {
   handleFirestoreError,
 } from '../firebase';
 
-const STORAGE_KEY = 'math_portfolio_full_data_v2';
+const STORAGE_KEY = 'math_portfolio_full_data_v4';
+const CURRENT_SCHEMA_VERSION = 2;
 
 export type SyncStatus = 'idle' | 'loading' | 'saving' | 'saved' | 'error';
 
@@ -116,6 +117,38 @@ function normalizeState(raw: Partial<PortfolioState> | null | undefined): Portfo
   };
 }
 
+/**
+ * Memigrasikan dokumen lama (schemaVersion < 2) yang masih berisi placeholder
+ * agar data terbaru (transkrip resmi, 9 mata kuliah, 8 sertifikat PDF) langsung
+ * tampil sambil mempertahankan foto profil unggahan & kontak asli pemilik.
+ */
+function upgradeLegacyPortfolioState(raw: Partial<PortfolioState>): PortfolioState {
+  const defaults = getDefaultPortfolioState();
+  const remotePhoto = raw.profile?.photoUrl || '';
+  const hasRealPhoto =
+    remotePhoto.startsWith('data:image/') ||
+    (remotePhoto.startsWith('https://') && !remotePhoto.toLowerCase().includes('nabila'));
+
+  const remoteContacts = Array.isArray(raw.profile?.contacts) ? raw.profile.contacts : [];
+  const validContacts = remoteContacts.filter(
+    (c) =>
+      c &&
+      typeof c.url === 'string' &&
+      c.url.trim().length > 0 &&
+      !c.url.toLowerCase().includes('nabila') &&
+      !(c.handle || '').toLowerCase().includes('nabila')
+  );
+
+  return {
+    ...defaults,
+    profile: {
+      ...defaults.profile,
+      photoUrl: hasRealPhoto ? remotePhoto : defaults.profile.photoUrl,
+      contacts: validContacts.length > 0 ? validContacts : defaults.profile.contacts,
+    },
+  };
+}
+
 function loadCachedState(): PortfolioState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -155,7 +188,7 @@ function sanitizePortfolioForFirestore(state: PortfolioState) {
   const safeShortName = clampStr(p.shortName.trim(), 60) || safeName.slice(0, 60);
 
   return stripUndefined({
-    schemaVersion: 1,
+    schemaVersion: CURRENT_SCHEMA_VERSION,
     profile: {
       name: safeName,
       shortName: safeShortName,
@@ -198,6 +231,8 @@ interface PortfolioContextValue {
   signOutOwner: () => Promise<void>;
   syncStatus: SyncStatus;
   syncError: string | null;
+  needsCloudSync: boolean;
+  syncCurrentToCloud: () => Promise<void>;
   editMode: boolean;
   setEditMode: (value: boolean) => void;
   toggleEditMode: () => void;
@@ -225,6 +260,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('loading');
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [needsCloudSync, setNeedsCloudSync] = useState(false);
 
   const hasRemoteDocRef = useRef(false);
   const remoteCreatedAtRef = useRef<Timestamp | null>(null);
@@ -263,19 +299,27 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         if (snapshot.exists()) {
           hasRemoteDocRef.current = true;
           const raw = snapshot.data() as Partial<PortfolioState> & {
+            schemaVersion?: number;
             createdAt?: Timestamp;
           };
           remoteCreatedAtRef.current = raw.createdAt ?? null;
-          const normalized = normalizeState(raw);
-          setData(normalized);
+          const remoteVersion = typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1;
+          const nextState =
+            remoteVersion < CURRENT_SCHEMA_VERSION
+              ? upgradeLegacyPortfolioState(raw)
+              : normalizeState(raw);
+          setNeedsCloudSync(remoteVersion < CURRENT_SCHEMA_VERSION);
+          dataRef.current = nextState;
+          setData(nextState);
           try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
           } catch {
             // Abaikan bila penyimpanan lokal penuh
           }
         } else {
           hasRemoteDocRef.current = false;
           remoteCreatedAtRef.current = null;
+          setNeedsCloudSync(false);
         }
         setSyncStatus('idle');
       },
@@ -325,6 +369,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
             updatedAt: serverTimestamp(),
           });
         }
+        setNeedsCloudSync(false);
         setSyncStatus('saved');
       } catch (error) {
         const message =
@@ -459,6 +504,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       signOutOwner,
       syncStatus,
       syncError,
+      needsCloudSync,
+      syncCurrentToCloud: () => persistToFirestore(dataRef.current),
       editMode: isOwner && editMode,
       setEditMode,
       toggleEditMode,
@@ -541,6 +588,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       signOutOwner,
       syncStatus,
       syncError,
+      needsCloudSync,
+      persistToFirestore,
       editMode,
       setEditMode,
       toggleEditMode,
